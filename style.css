@@ -1,0 +1,352 @@
+:root {
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.7);
+    --accent-color: #00E5FF;
+    --bg-dark: #0f0f0f;
+    --font-jp: 'Noto Sans JP', sans-serif;
+    --font-en: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-en), var(--font-jp);
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    overflow: hidden;
+    /* Hide main scrollbar, handle in container */
+}
+
+/* Scroll Snap Container */
+.swipe-container {
+    height: 100vh;
+    width: 100%;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    /* Hide scrollbar for cleaner look */
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+    /* IE and Edge */
+}
+
+.swipe-container::-webkit-scrollbar {
+    display: none;
+}
+
+/* Common Section Styles */
+.swipe-section {
+    height: 100vh;
+    width: 100%;
+    scroll-snap-align: start;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 2rem;
+}
+
+.content-wrapper {
+    max-width: 1000px;
+    width: 100%;
+    text-align: center;
+    z-index: 2;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.swipe-section .content-wrapper {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.swipe-section.active .content-wrapper {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Section 1: Hero */
+.section-hero {
+    background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+}
+
+.section-hero::before {
+    content: '';
+    position: absolute;
+    width: 60vh;
+    height: 60vh;
+    background: radial-gradient(circle, rgba(0, 229, 255, 0.15) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.hero-title {
+    font-size: clamp(3rem, 10vw, 8rem);
+    font-weight: 900;
+    line-height: 0.9;
+    background: linear-gradient(to right, #fff, #888);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 2rem;
+    letter-spacing: -0.05em;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.2em;
+}
+
+.scroll-hint {
+    position: absolute;
+    bottom: 3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.8rem;
+    opacity: 0.5;
+    animation: bounce 2s infinite;
+}
+
+.scroll-hint .arrow {
+    font-size: 1.5rem;
+    margin-top: 0.5rem;
+}
+
+@keyframes bounce {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateX(-50%) translateY(0);
+    }
+
+    40% {
+        transform: translateX(-50%) translateY(-10px);
+    }
+
+    60% {
+        transform: translateX(-50%) translateY(-5px);
+    }
+}
+
+/* Section 2: Concept */
+.section-concept {
+    background: #000;
+    color: #fff;
+}
+
+.section-concept .content-wrapper {
+    text-align: left;
+    border-left: 2px solid var(--accent-color);
+    padding-left: 3rem;
+}
+
+.tag {
+    color: var(--accent-color);
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    margin-bottom: 1rem;
+    display: inline-block;
+}
+
+.section-heading {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 900;
+    margin-bottom: 2rem;
+    line-height: 1.2;
+}
+
+.section-text {
+    font-size: 1.1rem;
+    line-height: 2;
+    color: var(--text-secondary);
+}
+
+/* Section 3: Feature */
+.section-feature {
+    background: linear-gradient(45deg, #111 0%, #222 100%);
+}
+
+.section-feature .content-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.feature-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 3rem 2rem;
+    border-radius: 1px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    flex: 1;
+    min-width: 250px;
+    max-width: 300px;
+    transition: transform 0.3s, background 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--accent-color);
+}
+
+.feature-card h3 {
+    font-size: 3rem;
+    color: rgba(255, 255, 255, 0.1);
+    margin-bottom: 1rem;
+}
+
+.feature-card h4 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+/* Section 4: CTA */
+.section-cta {
+    background: var(--accent-color);
+    color: var(--bg-dark);
+}
+
+.section-cta .cta-heading {
+    font-size: 5rem;
+    font-weight: 900;
+    margin-bottom: 1rem;
+}
+
+.section-cta .cta-text {
+    font-size: 1.5rem;
+    margin-bottom: 3rem;
+    font-weight: 700;
+}
+
+.btn-main {
+    display: inline-block;
+    padding: 1.2rem 4rem;
+    background-color: var(--bg-dark);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: 0.1em;
+    transition: transform 0.2s;
+    border: none;
+}
+
+.btn-main:hover {
+    transform: scale(1.05);
+}
+
+.simple-footer {
+    position: absolute;
+    bottom: 2rem;
+    width: 100%;
+    text-align: center;
+    opacity: 0.6;
+}
+
+/* Responsive Overrides */
+@media (max-width: 768px) {
+
+    /* Disable scroll snap on mobile for natural scrolling */
+    .swipe-container {
+        scroll-snap-type: none;
+        height: 100dvh;
+        /* Use dynamic viewport height */
+        overflow-y: auto;
+    }
+
+    .swipe-section {
+        padding: 4rem 1.5rem;
+        /* More vertical padding */
+        height: auto;
+        /* Allow content to dictate height */
+        min-height: 100dvh;
+        /* Ensure at least full screen */
+        scroll-snap-align: none;
+    }
+
+    .hero-title {
+        font-size: clamp(3rem, 12vw, 5rem);
+        margin-bottom: 1.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    /* Scroll hint adjustments */
+    .scroll-hint {
+        bottom: 2rem;
+    }
+
+    .section-heading {
+        font-size: clamp(2rem, 8vw, 3rem);
+    }
+
+    .section-concept .content-wrapper {
+        padding-left: 1.5rem;
+        border-left-width: 4px;
+        text-align: left;
+    }
+
+    .section-feature .content-wrapper {
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+        padding-bottom: 2rem;
+    }
+
+    .feature-card {
+        width: 100%;
+        max-width: 100%;
+        padding: 2rem 1.5rem;
+        min-width: auto;
+    }
+
+    .section-cta {
+        min-height: 50vh;
+        /* CTA doesn't need to be full height if short */
+        padding: 6rem 1.5rem;
+    }
+
+    .section-cta .cta-heading {
+        font-size: 3.5rem;
+    }
+
+    .section-cta .cta-text {
+        font-size: 1.2rem;
+    }
+
+    .btn-main {
+        padding: 1rem 3rem;
+        font-size: 1rem;
+        width: 100%;
+        max-width: 300px;
+        text-align: center;
+    }
+}
